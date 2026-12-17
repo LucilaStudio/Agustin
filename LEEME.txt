@@ -1,0 +1,11 @@
+VERSIÓN 1 · PARA AGUSTÍN
+
+Abrí index.html con Live Server de VS Code.
+
+Se conservaron los textos originales de la carta, los 11 títulos y pósters de películas y las 14 canciones/dedicatorias encontradas en el HTML.
+
+IMPORTANTE: Los archivos originales de audio, video, pósters y música no estaban adjuntos. Copiá tus carpetas originales imagenes/, audios/, musica/ y videos/ dentro de esta carpeta, sin borrar imagenes/nuestra-foto.jpeg. Los reproductores que dependen de esos archivos funcionarán al agregarlos.
+
+El quiz y las recompensas son demostraciones iniciales que se pueden personalizar. Las fichas de películas muestran un modal con espacio para completar sinopsis, tráiler y dedicatoria. No se inventaron datos.
+
+La portada usa luces abstractas inspiradas en recitales; no incluye fotografías de Airbag.

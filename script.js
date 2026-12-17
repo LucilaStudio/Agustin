@@ -1,342 +1,320 @@
-// ======================================================
-// ELEMENTOS
-// ======================================================
+const $ = selector => document.querySelector(selector)
+const $$ = selector => [...document.querySelectorAll(selector)]
 
-const botonCarta = document.querySelector('.boton-carta')
-const botonPeliculas = document.querySelector('.boton-peliculas')
-const botonAudio = document.querySelector('.boton-audio')
-const botonCanciones = document.querySelector('.boton-canciones')
+/* ==========================================
+   ENTRADA VIP
+========================================== */
 
-const botonesVolver = document.querySelectorAll('.volver-portada')
+const entry = $('#entry')
+const enterButton = $('#enter')
 
-const portada = document.querySelector('.portada')
-const cartaSeccion = document.querySelector('.carta-seccion')
-const peliculasSeccion = document.querySelector('.peliculas-seccion')
-const audioSeccion = document.querySelector('.audio-seccion')
-const cancionesSeccion = document.querySelector('.canciones-seccion')
+if (entry && enterButton) {
+  enterButton.addEventListener('click', () => {
+    enterButton.disabled = true
+    entry.classList.add('entering')
 
-const videoPortada = document.querySelector('.video-fondo-portada')
-const botonSonido = document.querySelector('.boton-sonido')
-
-// ======================================================
-// AUDIO PERSONAL
-// ======================================================
-
-const audioPersonal = document.querySelector('.audio-seccion audio')
-
-// ======================================================
-// ESTADO INICIAL
-// ======================================================
-
-if (cartaSeccion) {
-  cartaSeccion.style.display = 'none'
+    setTimeout(() => entry.classList.add('hide'), 900)
+    setTimeout(() => entry.remove(), 1700)
+  })
 }
 
-if (peliculasSeccion) {
-  peliculasSeccion.style.display = 'none'
-}
+/* ==========================================
+   CARTA
+========================================== */
 
-if (audioSeccion) {
-  audioSeccion.style.display = 'none'
-}
+const envelope = $('#envelope')
+const letter = $('#letter')
 
-if (cancionesSeccion) {
-  cancionesSeccion.style.display = 'none'
-}
+if (envelope && letter) {
+  envelope.addEventListener('click', () => {
+    const open = envelope.getAttribute('aria-expanded') !== 'true'
 
-if (portada) {
-  portada.style.display = 'flex'
-  portada.style.opacity = '1'
-  portada.style.transform = 'none'
-}
+    envelope.setAttribute('aria-expanded', String(open))
+    envelope.classList.toggle('open', open)
+    letter.hidden = !open
 
-// ======================================================
-// ICONOS DEL BOTÓN DE SONIDO
-// ======================================================
-
-const iconoSonido = `
-<svg
-  width="20"
-  height="20"
-  viewBox="0 0 24 24"
-  fill="none"
-  xmlns="http://www.w3.org/2000/svg"
-  aria-hidden="true"
->
-  <path
-    d="M4 9V15H8L13 19V5L8 9H4Z"
-    fill="currentColor"
-  />
-  <path
-    d="M16 9.5C16.8 10.2 17.25 11.05 17.25 12C17.25 12.95 16.8 13.8 16 14.5"
-    stroke="currentColor"
-    stroke-width="1.8"
-    stroke-linecap="round"
-  />
-</svg>
-`
-
-const iconoSilenciado = `
-<svg
-  width="20"
-  height="20"
-  viewBox="0 0 24 24"
-  fill="none"
-  xmlns="http://www.w3.org/2000/svg"
-  aria-hidden="true"
->
-  <path
-    d="M4 9V15H8L13 19V5L8 9H4Z"
-    fill="currentColor"
-  />
-  <path
-    d="M17 9L21 15"
-    stroke="currentColor"
-    stroke-width="1.8"
-    stroke-linecap="round"
-  />
-  <path
-    d="M21 9L17 15"
-    stroke="currentColor"
-    stroke-width="1.8"
-    stroke-linecap="round"
-  />
-</svg>
-`
-
-// ======================================================
-// VIDEO Y SONIDO
-// ======================================================
-
-if (videoPortada && botonSonido) {
-  // El video comienza sin sonido
-  videoPortada.muted = true
-
-  botonSonido.innerHTML = iconoSilenciado
-
-  botonSonido.setAttribute('aria-label', 'Activar sonido')
-
-  botonSonido.setAttribute('title', 'Activar sonido')
-
-  // Botón de sonido
-  botonSonido.addEventListener('click', () => {
-    videoPortada.muted = !videoPortada.muted
-
-    if (videoPortada.muted) {
-      botonSonido.innerHTML = iconoSilenciado
-
-      botonSonido.setAttribute('aria-label', 'Activar sonido')
-
-      botonSonido.setAttribute('title', 'Activar sonido')
-    } else {
-      botonSonido.innerHTML = iconoSonido
-
-      botonSonido.setAttribute('aria-label', 'Silenciar video')
-
-      botonSonido.setAttribute('title', 'Silenciar video')
-
-      videoPortada.play().catch(() => {})
+    if (open) {
+      setTimeout(() => {
+        letter.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start'
+        })
+      }, 200)
     }
   })
 }
 
-// ======================================================
-// FUNCIONES
-// ======================================================
+/* CERRAR CARTA */
 
-function irArriba () {
-  window.scrollTo({
-    top: 0,
-    left: 0,
-    behavior: 'smooth'
+const closeLetterButton = $('#close-letter')
+
+if (closeLetterButton && envelope && letter) {
+  closeLetterButton.addEventListener('click', () => {
+    letter.hidden = true
+    envelope.classList.remove('open')
+    envelope.setAttribute('aria-expanded', 'false')
+
+    envelope.scrollIntoView({
+      behavior: 'smooth',
+      block: 'center'
+    })
   })
 }
 
-// ======================================================
-// DESACTIVAR BOTONES DE LA PORTADA
-// ======================================================
+/* ==========================================
+   INFORMACIÓN DE LAS PELÍCULAS
+========================================== */
 
-function desactivarBotonesPortada () {
-  if (botonCarta) {
-    botonCarta.disabled = true
-  }
+const movieData = {
+  'Michael Jackson': {
+    place: 'Portal Rosario',
+    room: '6',
+    row: 'J',
+    seats: '23 y 24',
+    date: '2 de mayo de 2026',
+    time: '16:20',
+    special: true,
+    dedication:
+      'La primera vez que nos conocimos, nuestra primera salida y el comienzo de tantos recuerdos juntos.'
+  },
 
-  if (botonPeliculas) {
-    botonPeliculas.disabled = true
-  }
+  'Hokum: La maldición de la bruja': {
+    place: 'Alto Rosario',
+    room: '13',
+    row: '14',
+    seats: '15 y 16',
+    date: '9 de mayo de 2026',
+    time: '22:30'
+  },
 
-  if (botonAudio) {
-    botonAudio.disabled = true
-  }
+  Obsession: {
+    place: 'Portal Rosario',
+    room: '5',
+    row: 'N',
+    seats: '16 y 17',
+    date: '17 de mayo de 2026',
+    time: '20:15'
+  },
 
-  if (botonCanciones) {
-    botonCanciones.disabled = true
-  }
+  Backrooms: {
+    place: 'Portal Rosario',
+    room: '2',
+    row: 'D',
+    seats: '8 y 9',
+    date: '30 de mayo de 2026',
+    time: '22:50'
+  },
 
-  if (botonSonido) {
-    botonSonido.disabled = true
+  'Scary Movie': {
+    place: 'Village',
+    room: 'Sin registrar',
+    row: 'Sin registrar',
+    seats: 'Sin registrar',
+    date: 'Sin registrar',
+    time: 'Sin registrar'
+  },
+
+  'Toy Story 5': {
+    place: 'Portal Rosario',
+    room: '6',
+    row: 'L',
+    seats: '3 y 4',
+    date: '4 de julio de 2026',
+    time: '21:30'
+  },
+
+  'Evil Dead': {
+    place: 'Cine Las Tipas, Paso del Bosque',
+    room: 'Sin registrar',
+    row: 'Sin registrar',
+    seats: 'Sin registrar',
+    date: 'Sin registrar',
+    time: 'Sin registrar'
+  },
+
+  'El final de la calle Oak': {
+    place: 'Portal Rosario',
+    room: '1',
+    row: 'N',
+    seats: '2 y 3',
+    date: '15 de agosto de 2026',
+    time: '22:50'
+  },
+
+  'La noche del demonio: están entre nosotros': {
+    place: 'Portal Rosario',
+    room: '6',
+    row: 'L',
+    seats: '6 y 7',
+    date: '6 de septiembre de 2026',
+    time: '20:15'
+  },
+
+  'Resident Evil: Noche Cero': {
+    place: 'Portal Rosario',
+    room: '4',
+    row: 'N',
+    seats: '8 y 9',
+    date: '10 de octubre de 2026',
+    time: '19:00'
+  },
+
+  'Madre siniestra': {
+    place: 'Portal Rosario',
+    room: '6',
+    row: 'L',
+    seats: '4 y 5',
+    date: '17 de octubre de 2026',
+    time: '22:50'
+  },
+
+  'La asistente de la morgue': {
+    place: 'Cine Las Tipas, Paso del Bosque',
+    room: 'Sin registrar',
+    row: 'Sin registrar',
+    seats: 'Sin registrar',
+    date: 'Sin registrar',
+    time: 'Sin registrar'
   }
 }
 
-// ======================================================
-// ACTIVAR BOTONES DE LA PORTADA
-// ======================================================
+/* ==========================================
+   VENTANAS EMERGENTES
+========================================== */
 
-function activarBotonesPortada () {
-  if (botonCarta) {
-    botonCarta.disabled = false
-  }
+const modal = $('#modal')
+const modalContent = $('#modal-content')
+const closeModal = $('#close-modal')
 
-  if (botonPeliculas) {
-    botonPeliculas.disabled = false
-  }
-
-  if (botonAudio) {
-    botonAudio.disabled = false
-  }
-
-  if (botonCanciones) {
-    botonCanciones.disabled = false
-  }
-
-  if (botonSonido) {
-    botonSonido.disabled = false
-  }
+function escapeHTML (value) {
+  return String(value)
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&#039;')
 }
 
-// ======================================================
-// ABRIR SECCIONES
-// ======================================================
+function show (content) {
+  if (!modal || !modalContent) return
 
-function abrirSeccion (seccion) {
-  if (!seccion || !portada) {
-    return
-  }
-
-  desactivarBotonesPortada()
-
-  // Mostrar la sección
-  seccion.style.display = 'block'
-  seccion.style.opacity = '0'
-  seccion.style.transform = 'translateY(25px)'
-
-  // Ocultar portada
-  portada.style.transition = 'opacity 0.9s ease'
-  portada.style.opacity = '0'
-
-  setTimeout(() => {
-    portada.style.display = 'none'
-
-    seccion.style.transition = 'opacity 1.5s ease, transform 1.5s ease'
-
-    seccion.style.opacity = '1'
-    seccion.style.transform = 'translateY(0)'
-
-    irArriba()
-  }, 900)
+  modalContent.innerHTML = content
+  modal.showModal()
 }
 
-// ======================================================
-// BOTÓN CARTA
-// ======================================================
+if (closeModal && modal) {
+  closeModal.addEventListener('click', () => modal.close())
 
-if (botonCarta) {
-  botonCarta.addEventListener('click', () => {
-    abrirSeccion(cartaSeccion)
+  modal.addEventListener('click', event => {
+    if (event.target === modal) {
+      modal.close()
+    }
   })
 }
 
-// ======================================================
-// BOTÓN PELÍCULAS
-// ======================================================
+/* ==========================================
+   FICHAS PERSONALIZADAS DE PELÍCULAS
+========================================== */
 
-if (botonPeliculas) {
-  botonPeliculas.addEventListener('click', () => {
-    abrirSeccion(peliculasSeccion)
-  })
-}
+$$('.movie-card').forEach(card => {
+  card.addEventListener('click', () => {
+    const title = card.dataset.title
+    const img = card.dataset.img
+    const data = movieData[title]
 
-// ======================================================
-// BOTÓN AUDIO
-// ======================================================
-
-if (botonAudio) {
-  botonAudio.addEventListener('click', () => {
-    abrirSeccion(audioSeccion)
-  })
-}
-
-// ======================================================
-// BOTÓN CANCIONES
-// ======================================================
-
-if (botonCanciones) {
-  botonCanciones.addEventListener('click', () => {
-    abrirSeccion(cancionesSeccion)
-  })
-}
-
-// ======================================================
-// BOTONES VOLVER A LA PORTADA
-// ======================================================
-
-botonesVolver.forEach(boton => {
-  boton.addEventListener('click', () => {
-    const seccionActual =
-      boton.closest('.carta-seccion') ||
-      boton.closest('.peliculas-seccion') ||
-      boton.closest('.audio-seccion') ||
-      boton.closest('.canciones-seccion')
-
-    if (!seccionActual || !portada) {
+    if (!data) {
+      console.warn(`No hay información registrada para: ${title}`)
       return
     }
 
-    // Si estaba reproduciendo el audio,
-    // lo detenemos al volver a la portada
-    if (seccionActual.classList.contains('audio-seccion') && audioPersonal) {
-      audioPersonal.pause()
-      audioPersonal.currentTime = 0
-    }
+    const details = [
+      { icon: '📍', label: 'Lugar', value: data.place },
+      { icon: '🎬', label: 'Sala', value: data.room },
+      { icon: '↔', label: 'Fila', value: data.row },
+      { icon: '💺', label: 'Butacas', value: data.seats },
+      { icon: '📅', label: 'Fecha', value: data.date },
+      { icon: '🕒', label: 'Hora', value: data.time }
+    ]
 
-    // Ocultar sección actual
-    seccionActual.style.transition = 'opacity 0.8s ease, transform 0.8s ease'
+    const specialHeader = data.special
+      ? `
+        <div class="first-date-header">
+          <span class="first-date-heart">♥</span>
+          <span>NUESTRO PRIMER RECUERDO</span>
+        </div>
 
-    seccionActual.style.opacity = '0'
-    seccionActual.style.transform = 'translateY(20px)'
+        <div class="first-date-dedication">
+          <h3>Nuestra primera cita</h3>
+          <p>${escapeHTML(data.dedication)}</p>
+        </div>
+      `
+      : `
+        <span class="movie-detail-eyebrow">
+          NUESTROS RECUERDOS
+        </span>
+      `
 
-    setTimeout(() => {
-      seccionActual.style.display = 'none'
+    const subtitle = data.special
+      ? 'Donde todo comenzó. ❤️'
+      : 'Una película, una salida y un recuerdo juntos. ❤️'
 
-      // Volver a mostrar portada
-      portada.style.display = 'flex'
-      portada.style.opacity = '0'
-      portada.style.transform = 'none'
+    const footer = data.special
+      ? `
+        <div class="first-date-footer">
+          <span>02 · 05 · 2026</span>
+          <p>El primer capítulo de nosotros.</p>
+          <span>♥</span>
+        </div>
+      `
+      : `
+        <p class="movie-detail-footer">
+          Un recuerdo más de nosotros.
+        </p>
+      `
 
-      // Reiniciar video
-      if (videoPortada) {
-        videoPortada.play().catch(() => {})
-      }
+    show(`
+      <div class="movie-detail ${data.special ? 'movie-detail-first' : ''}">
 
-      // Volver arriba
-      irArriba()
+        <div class="movie-detail-poster">
+          <img
+            src="${escapeHTML(img)}"
+            alt="Póster de ${escapeHTML(title)}"
+          />
+        </div>
 
-      setTimeout(() => {
-        portada.style.transition = 'opacity 1s ease'
-        portada.style.opacity = '1'
+        <div class="movie-detail-info">
 
-        activarBotonesPortada()
-      }, 50)
-    }, 800)
+          ${specialHeader}
+
+          <h2>${escapeHTML(title)}</h2>
+
+          <p class="movie-detail-subtitle">
+            ${subtitle}
+          </p>
+
+          <div class="movie-detail-list">
+
+            ${details
+              .map(
+                item => `
+              <div class="movie-detail-item">
+                <span class="movie-detail-icon">${item.icon}</span>
+
+                <div>
+                  <small>${item.label}</small>
+                  <strong>${escapeHTML(item.value)}</strong>
+                </div>
+              </div>
+            `
+              )
+              .join('')}
+
+          </div>
+
+          ${footer}
+
+        </div>
+      </div>
+    `)
   })
 })
-
-// ======================================================
-// INICIAR VIDEO DE PORTADA
-// ======================================================
-
-if (videoPortada) {
-  videoPortada.muted = true
-
-  videoPortada.play().catch(() => {})
-}
